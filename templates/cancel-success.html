@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Membership Cancelled | MyPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylecss.css') }}">
+</head>
+<body class="portal">
+    {% include "_topbar.html" %}
+    <main class="membership-panel">
+        <h1>Membership cancelled</h1>
+        <p>Membership #{{ membership.id }} · Cancelled</p>
+        {% if membership.cancelled_at %}
+        <p>Cancelled on {{ membership.cancelled_at.strftime('%b %d, %Y at %H:%M') }} UTC.</p>
+        {% endif %}
+        <p><a href="{{ url_for('homepage_view') }}">Back to MyPortal home</a></p>
+    </main>
+</body>
+</html>
