@@ -1,0 +1,12 @@
+<header class="topbar">
+    <a class="logo" href="{{ url_for('homepage_view') }}">MyPortal</a>
+    <nav class="nav">
+        <a href="{{ url_for('homepage_view') }}">Home</a>
+        <a href="{{ url_for('gym_search') }}">Find a gym</a>
+        <a href="{{ url_for('account_info') }}">My account</a>
+        <form action="{{ url_for('logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="link-button">Log out</button>
+        </form>
+    </nav>
+</header>
