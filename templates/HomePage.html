@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | MyPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylecss.css') }}">
+</head>
+<body id="homePage" class="portal">
+    {% include "_topbar.html" %}
+    <main class="membership-panel">
+        <h1>Welcome back!</h1>
+        <p>Signed in as {{ user_email }}</p>
+
+        {% for message in get_flashed_messages() %}
+        <p class="notice">{{ message }}</p>
+        {% endfor %}
+
+        <p><a class="button" href="{{ url_for('gym_search') }}">Find a gym</a></p>
+
+        <h2>My memberships</h2>
+        {% if memberships %}
+        <table class="membership-table">
+            <thead>
+                <tr><th>#</th><th>Gym</th><th>Status</th><th>Started</th><th></th></tr>
+            </thead>
+            <tbody>
+            {% for m in memberships %}
+                {% set status = (m.status or '')|upper %}
+                <tr>
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.gym_name or '—' }}{% if m.city %}<br><small>{{ m.city }}</small>{% endif %}</td>
+                    <td>
+                        {{ status|capitalize }}
+                        {% if status == 'CANCELLED' and m.cancelled_at %}
+                        <br><small>{{ m.cancelled_at.strftime('%b %d, %Y') }}</small>
+                        {% endif %}
+                    </td>
+                    <td>{{ m.start_date or '—' }}</td>
+                    <td>
+                        {% if status == 'ACTIVE' %}
+                        <a href="{{ url_for('cancellation.review', membership_id=m.id) }}">Cancel Membership</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>You don't have any memberships yet. <a href="{{ url_for('gym_search') }}">Find a gym to join</a>.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
