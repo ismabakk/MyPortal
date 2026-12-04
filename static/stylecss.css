@@ -1,0 +1,185 @@
+/* Login page */
+#login {
+	background-color: blue;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+#login h1 {
+	font-size: 80px;
+	color: white;
+	text-align: center;
+	margin: 20px;
+}
+
+label {
+	color: black;
+	font-size: 14px;
+}
+
+.login-box {
+	background-color: white;
+	border: 3px solid;
+	margin: 20px auto;
+	padding: 10px 12px;
+	width: 220px;
+	border-radius: 8px;
+}
+
+#menu {
+	text-align: center;
+	margin: 0px;
+	padding: 0px;
+	font-size: 18px;
+}
+
+#user {
+	margin: 0px;
+	padding: 0px;
+}
+
+#password {
+	margin: 0px;
+	padding: 0px;
+}
+
+button a {
+	text-decoration: none;
+}
+
+#login .notice {
+	width: 220px;
+	margin: 10px auto;
+}
+
+/* Pages after login */
+.portal {
+	margin: 0;
+	font-family: Arial, Helvetica, sans-serif;
+	background-color: #eef4fb;
+	color: #1d2a38;
+}
+
+.topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 14px 28px;
+	background-color: #1f4e79;
+}
+
+.logo {
+	color: white;
+	font-size: 24px;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.nav {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+}
+
+.nav a {
+	color: white;
+	text-decoration: none;
+}
+
+.nav a:hover {
+	text-decoration: underline;
+}
+
+.nav form {
+	margin: 0;
+}
+
+.link-button {
+	background: none;
+	border: none;
+	color: white;
+	font-size: 16px;
+	cursor: pointer;
+	padding: 0;
+}
+
+.membership-panel {
+	max-width: 800px;
+	margin: 30px auto;
+	padding: 24px 30px;
+	background-color: white;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.membership-panel h1 {
+	margin-top: 0;
+	color: #1f4e79;
+}
+
+.membership-panel a {
+	color: #1f4e79;
+}
+
+.notice {
+	background-color: #fff6d6;
+	border: 1px solid #e6c65c;
+	border-radius: 6px;
+	padding: 10px 14px;
+}
+
+.button {
+	display: inline-block;
+	background-color: #1f4e79;
+	padding: 10px 18px;
+	border-radius: 6px;
+	text-decoration: none;
+}
+
+.membership-panel a.button {
+	color: white;
+}
+
+.membership-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.membership-table th,
+.membership-table td {
+	text-align: left;
+	padding: 10px;
+	border-bottom: 1px solid #dde5ee;
+}
+
+button {
+	background-color: #1f4e79;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	padding: 8px 16px;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+button.danger {
+	background-color: #b3261e;
+}
+
+.stacked-form {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-width: 360px;
+}
+
+.stacked-form input {
+	padding: 8px;
+	border: 1px solid #b8c4d0;
+	border-radius: 4px;
+}
+
+.stacked-form button {
+	margin-top: 10px;
+}
