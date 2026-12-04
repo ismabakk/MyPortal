@@ -10,6 +10,11 @@
     {% include "_topbar.html" %}
     <main class="membership-panel">
         <h1>My account</h1>
+
+        {% for message in get_flashed_messages() %}
+        <p class="notice">{{ message }}</p>
+        {% endfor %}
+
         <table class="membership-table">
             <tr><th>Name</th><td>{{ user.first_name }} {{ user.last_name }}</td></tr>
             <tr><th>Email</th><td>{{ user.email }}</td></tr>
@@ -17,8 +22,41 @@
             <tr><th>Address</th><td>{{ user.address or '—' }}</td></tr>
             <tr><th>State</th><td>{{ user.state or '—' }}</td></tr>
             <tr><th>ZIP code</th><td>{{ user.zip_code or '—' }}</td></tr>
+            <tr><th>Plan</th><td>{{ user.plan or 'Basic' }}</td></tr>
         </table>
-        <p><a href="{{ url_for('homepage_view') }}">Back to home</a></p>
+
+        <div class="form-row">
+            <section class="form-box">
+                <h2>Change plan</h2>
+                <form action="{{ url_for('change_plan') }}" method="post" class="stacked-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <div class="plans">
+                        {% for name, info in plans.items() %}
+                        <label class="plan">
+                            <input type="radio" name="plan" value="{{ name }}" {% if name == (user.plan or 'Basic') %}checked{% endif %}>
+                            <strong>{{ name }}</strong>
+                            <span>{{ info }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <button type="submit">Save plan</button>
+                </form>
+            </section>
+
+            <section class="form-box">
+                <h2>Change password</h2>
+                <form action="{{ url_for('change_password') }}" method="post" class="stacked-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <label for="current_password">Current password</label>
+                    <input id="current_password" name="current_password" type="password" required>
+                    <label for="new_password">New password</label>
+                    <input id="new_password" name="new_password" type="password" minlength="8" required>
+                    <label for="confirm_password">Confirm new password</label>
+                    <input id="confirm_password" name="confirm_password" type="password" minlength="8" required>
+                    <button type="submit">Save password</button>
+                </form>
+            </section>
+        </div>
     </main>
 </body>
 </html>
