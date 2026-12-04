@@ -29,7 +29,18 @@
             <label for="zipCode">ZIP code</label>
             <input id="zipCode" name="zipCode">
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" required>
+            <input id="password" name="password" type="password" minlength="8" required>
+
+            <p class="label">Pick a plan</p>
+            <div class="plans">
+                {% for name, info in plans.items() %}
+                <label class="plan">
+                    <input type="radio" name="plan" value="{{ name }}" {% if loop.first %}checked{% endif %}>
+                    <strong>{{ name }}</strong>
+                    <span>{{ info }}</span>
+                </label>
+                {% endfor %}
+            </div>
             <button type="submit">Create account</button>
         </form>
         <p><a href="{{ url_for('home') }}">Back to sign in</a></p>
