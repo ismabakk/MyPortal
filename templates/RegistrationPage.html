@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | MyPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylecss.css') }}">
+</head>
+<body id="registration" class="portal">
+    <main class="membership-panel">
+        <h1>Hello New Member!</h1>
+        <p>Please fill out the information below to create your account.</p>
+        {% for message in get_flashed_messages() %}
+        <p class="notice">{{ message }}</p>
+        {% endfor %}
+        <form action="{{ url_for('handle_register') }}" method="post" class="stacked-form">
+            <label for="firstName">First name</label>
+            <input id="firstName" name="firstName" required>
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="lastName" required>
+            <label for="email">Email (your username)</label>
+            <input id="email" name="email" type="email" required>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel">
+            <label for="address">Address</label>
+            <input id="address" name="address">
+            <label for="state">State</label>
+            <input id="state" name="state">
+            <label for="zipCode">ZIP code</label>
+            <input id="zipCode" name="zipCode">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+            <button type="submit">Create account</button>
+        </form>
+        <p><a href="{{ url_for('home') }}">Back to sign in</a></p>
+    </main>
+</body>
+</html>
