@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cancel Membership | MyPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylecss.css') }}">
+</head>
+<body class="portal">
+    {% include "_topbar.html" %}
+    <main class="membership-panel">
+        <h1>Cancel membership</h1>
+        <p>Membership #{{ membership.id }} · {{ (membership.status or '')|capitalize }}</p>
+        {% if membership.start_date %}
+        <p>Started on {{ membership.start_date }}</p>
+        {% endif %}
+        <p>Are you sure you want to cancel this membership? You will lose access to the gym.</p>
+
+        <form action="{{ url_for('cancellation.review', membership_id=membership.id) }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="confirm" value="yes">
+            <button type="submit" class="danger">Yes, cancel my membership</button>
+        </form>
+        <p><a href="{{ url_for('homepage_view') }}">No, keep my membership</a></p>
+    </main>
+</body>
+</html>
