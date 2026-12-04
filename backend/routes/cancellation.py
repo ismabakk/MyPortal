@@ -1,6 +1,8 @@
 import secrets
 from flask import Blueprint, abort, redirect, render_template, request, session, url_for
 
+CANCEL_REASONS = ["Too expensive", "Moving away", "Not using it", "Found another gym", "Other"]
+
 
 def csrf_token():
     if "cancellation_csrf" not in session:
@@ -20,7 +22,7 @@ def setup_cancellation(app, get_db_connection):
 
     def get_membership(cursor, membership_id, member_id):
         cursor.execute(
-            "SELECT id, status, start_date, cancelled_at FROM memberships "
+            "SELECT id, plan, status, start_date, cancelled_at, cancel_reason FROM memberships "
             "WHERE id = %s AND user_id = %s",
             (membership_id, member_id),
         )
@@ -49,12 +51,15 @@ def setup_cancellation(app, get_db_connection):
                 require_csrf()
                 if request.form.get("confirm") != "yes":
                     abort(400, "Confirm cancellation to continue.")
+                reason = request.form.get("reason")
+                if reason not in CANCEL_REASONS:
+                    abort(400, "Pick a reason for cancelling.")
                 if status not in {"ACTIVE", "CANCELLED"}:
                     abort(409, "Only active memberships can be cancelled.")
                 cursor.execute(
-                    "UPDATE memberships SET status = 'CANCELLED', cancelled_at = UTC_TIMESTAMP() "
+                    "UPDATE memberships SET status = 'CANCELLED', cancelled_at = UTC_TIMESTAMP(), cancel_reason = %s "
                     "WHERE id = %s AND user_id = %s AND UPPER(status) = 'ACTIVE'",
-                    (membership_id, member_id),
+                    (reason, membership_id, member_id),
                 )
                 connection.commit()
                 return redirect(url_for(".success", membership_id=membership_id), code=303)
@@ -62,7 +67,8 @@ def setup_cancellation(app, get_db_connection):
                 return redirect(url_for(".success", membership_id=membership_id))
             if status != "ACTIVE":
                 abort(409, "Only active memberships can be cancelled.")
-        return render_template("cancel.html", membership=membership, csrf_token=csrf_token())
+        return render_template("cancel.html", membership=membership, reasons=CANCEL_REASONS,
+                               csrf_token=csrf_token())
 
     @pages.get("/memberships/<int:membership_id>/cancel/success")
     def success(membership_id):
@@ -70,6 +76,6 @@ def setup_cancellation(app, get_db_connection):
             membership = get_membership(cursor, membership_id, session["user_id"])
         if (membership["status"] or "").upper() != "CANCELLED":
             abort(409, "This membership has not been cancelled.")
-        return render_template("cancel-success.html", membership=membership)
+        return render_template("cancel-success.html", membership=membership, csrf_token=csrf_token())
 
     app.register_blueprint(pages)
