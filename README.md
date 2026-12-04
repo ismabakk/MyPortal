@@ -8,12 +8,12 @@ Built with Python Flask, MySQL and HTML/CSS.
 
 ## Features
 
-- Create an account and log in
+- Create an account with a plan (Basic, Standard or Premium) and log in
 - Home page with your memberships
 - Gym search with 20 gyms: search by name, city, ZIP code or amenity, filter by city, price, amenities and 24/7, and sort by name, price or rating
 - Join a gym
-- Cancel a membership
-- My account page
+- Cancel a membership and give a reason
+- My account page: see your details, change your plan and change your password
 
 ## How to run
 
@@ -22,7 +22,7 @@ Built with Python Flask, MySQL and HTML/CSS.
    ```
    pip install -r requirements.txt
    ```
-3. In MySQL Workbench, run these files from the `database` folder in this order:
+3. In MySQL Workbench, run `DROP DATABASE IF EXISTS gym_portal_db;` if you have an older copy, then run these files from the `database` folder in this order:
    - `schema.sql`
    - `gyms-seed.sql`
    - `gym-search-20.sql`
@@ -37,7 +37,7 @@ Built with Python Flask, MySQL and HTML/CSS.
 
 ```
 backend/
-  app.py              login, register, home, join gym, account
+  app.py              login, register, home, join gym, account, plan, password
   routes/
     cancellation.py   cancel membership
     gym_search.py     gym search
