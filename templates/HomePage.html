@@ -22,7 +22,7 @@
         {% if memberships %}
         <table class="membership-table">
             <thead>
-                <tr><th>#</th><th>Gym</th><th>Status</th><th>Started</th><th></th></tr>
+                <tr><th>#</th><th>Gym</th><th>Plan</th><th>Status</th><th>Started</th><th></th></tr>
             </thead>
             <tbody>
             {% for m in memberships %}
@@ -30,6 +30,7 @@
                 <tr>
                     <td>{{ m.id }}</td>
                     <td>{{ m.gym_name or '—' }}{% if m.city %}<br><small>{{ m.city }}</small>{% endif %}</td>
+                    <td>{{ m.plan or '—' }}</td>
                     <td>
                         {{ status|capitalize }}
                         {% if status == 'CANCELLED' and m.cancelled_at %}
