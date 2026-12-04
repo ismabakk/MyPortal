@@ -11,6 +11,9 @@
     <main class="membership-panel">
         <h1>Membership cancelled</h1>
         <p>Membership #{{ membership.id }} · Cancelled</p>
+        {% if membership.cancel_reason %}
+        <p>Reason: {{ membership.cancel_reason }}</p>
+        {% endif %}
         {% if membership.cancelled_at %}
         <p>Cancelled on {{ membership.cancelled_at.strftime('%b %d, %Y at %H:%M') }} UTC.</p>
         {% endif %}
