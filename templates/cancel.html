@@ -10,15 +10,22 @@
     {% include "_topbar.html" %}
     <main class="membership-panel">
         <h1>Cancel membership</h1>
-        <p>Membership #{{ membership.id }} · {{ (membership.status or '')|capitalize }}</p>
+        <p>Membership #{{ membership.id }} · {{ membership.plan or 'Basic' }} plan · {{ (membership.status or '')|capitalize }}</p>
         {% if membership.start_date %}
         <p>Started on {{ membership.start_date }}</p>
         {% endif %}
         <p>Are you sure you want to cancel this membership? You will lose access to the gym.</p>
 
-        <form action="{{ url_for('cancellation.review', membership_id=membership.id) }}" method="post">
+        <form action="{{ url_for('cancellation.review', membership_id=membership.id) }}" method="post" class="stacked-form">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="confirm" value="yes">
+            <label for="reason">Why are you cancelling?</label>
+            <select id="reason" name="reason" required>
+                <option value="">Pick a reason</option>
+                {% for r in reasons %}
+                <option>{{ r }}</option>
+                {% endfor %}
+            </select>
             <button type="submit" class="danger">Yes, cancel my membership</button>
         </form>
         <p><a href="{{ url_for('homepage_view') }}">No, keep my membership</a></p>
