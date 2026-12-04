@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find a Gym | MyPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='gym-search.css') }}">
+</head>
+<body class="gs-page">
+    <header class="gs-topbar">
+        <a class="gs-logo" href="{{ url_for('homepage_view') }}">MyPortal</a>
+        <nav class="gs-nav">
+            <a href="{{ url_for('homepage_view') }}">Home</a>
+            <a href="{{ url_for('gym_search') }}" class="current">Find a gym</a>
+            <a href="{{ url_for('account_info') }}">My account</a>
+            <form action="{{ url_for('logout') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="gs-link-button">Log out</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="gs-main">
+        <h1>Find a gym</h1>
+        <p class="gs-subtitle">Search {{ total_gyms }} gyms by name, city, ZIP code or amenity.</p>
+
+        {% for message in get_flashed_messages() %}
+        <p class="gs-notice">{{ message }}</p>
+        {% endfor %}
+
+        {% if active %}
+        <p class="gs-notice">
+            Active membership: <strong>{{ active.gym_name or ('#' ~ active.id) }}</strong> —
+            <a href="{{ url_for('cancellation.review', membership_id=active.id) }}">cancel it</a>
+            to switch gyms.
+        </p>
+        {% endif %}
+
+        <form action="{{ url_for('gym_search') }}" method="get" class="gs-search" id="gs-form">
+            <div class="gs-searchbar">
+                <input type="search" name="q" id="q" value="{{ q }}"
+                       placeholder="Try Minneapolis, 55401, pool or yoga" aria-label="Search gyms">
+                <button type="submit">Search</button>
+            </div>
+
+            {% if has_details %}
+            <div class="gs-filters">
+                <label>City
+                    <select name="city" class="gs-auto">
+                        <option value="">All cities</option>
+                        {% for c in cities %}
+                        <option value="{{ c }}" {% if c == city %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Max price / month
+                    <select name="max_price" class="gs-auto">
+                        <option value="">Any price</option>
+                        {% for p in ['25', '40', '50', '60', '75'] %}
+                        <option value="{{ p }}" {% if p == max_price %}selected{% endif %}>Up to ${{ p }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Sort by
+                    <select name="sort" class="gs-auto">
+                        {% for key, option in sort_options.items() %}
+                        <option value="{{ key }}" {% if key == sort %}selected{% endif %}>{{ option[0] }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label class="gs-check">
+                    <input type="checkbox" name="open247" value="1" class="gs-auto" {% if open_24_7 %}checked{% endif %}>
+                    Open 24/7 only
+                </label>
+            </div>
+
+            <fieldset class="gs-amenities">
+                <legend>Amenities</legend>
+                {% for a in amenities %}
+                <label class="gs-chip {% if a in picked_amenities %}on{% endif %}">
+                    <input type="checkbox" name="amenity" value="{{ a }}" class="gs-auto"
+                           {% if a in picked_amenities %}checked{% endif %}>
+                    {{ a }}
+                </label>
+                {% endfor %}
+            </fieldset>
+            {% endif %}
+        </form>
+
+        <div class="gs-result-bar">
+            <span>Showing <strong>{{ gyms|length }}</strong> of {{ total_gyms }} gyms{% if q %} for “{{ q }}”{% endif %}</span>
+            {% if filters_used %}<a href="{{ url_for('gym_search') }}">Clear search</a>{% endif %}
+        </div>
+
+        {% if gyms %}
+        <ul class="gs-results">
+            {% for gym in gyms %}
+            <li class="gs-card">
+                <div class="gs-card-top">
+                    <h2>{{ gym.gym_name|highlight(q) }}</h2>
+                    {% if gym.monthly_price is defined and gym.monthly_price is not none %}
+                    <span class="gs-price">${{ '%.0f'|format(gym.monthly_price) }}<small>/mo</small></span>
+                    {% endif %}
+                </div>
+                <p class="gs-address">{{ gym.address|highlight(q) }}, {{ gym.city|highlight(q) }} {{ gym.zip_code|highlight(q) }}</p>
+                {% if gym.description %}<p class="gs-desc">{{ gym.description }}</p>{% endif %}
+                {% if gym.rating is defined and gym.rating is not none %}
+                <p class="gs-meta">
+                    <span class="gs-rating">★ {{ gym.rating }}</span>
+                    <span>{{ gym.open_hours }}</span>
+                    {% if gym.phone %}<span>{{ gym.phone }}</span>{% endif %}
+                </p>
+                {% endif %}
+                {% if gym.amenity_list %}
+                <p class="gs-tags">
+                    {% for tag in gym.amenity_list.split(', ') %}<span>{{ tag|highlight(q) }}</span>{% endfor %}
+                </p>
+                {% endif %}
+                <div class="gs-card-action">
+                    {% if active %}
+                    <button type="button" disabled title="Cancel your active membership first">Join</button>
+                    {% else %}
+                    <form action="{{ url_for('join_gym', gym_id=gym.id) }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit">Join</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% elif filters_used %}
+        <div class="gs-empty">
+            <p>No gyms match your search.</p>
+            <p>Try a different city or ZIP code, remove a filter, or <a href="{{ url_for('gym_search') }}">see all gyms</a>.</p>
+        </div>
+        {% else %}
+        <div class="gs-empty">
+            <p>No gyms are in the database yet. Run <code>database/gym-search-20.sql</code> in MySQL Workbench to add them.</p>
+        </div>
+        {% endif %}
+    </main>
+
+    <script>
+        // Update the results as soon as a filter changes
+        document.querySelectorAll('.gs-auto').forEach(function (field) {
+            field.addEventListener('change', function () {
+                document.getElementById('gs-form').submit();
+            });
+        });
+    </script>
+</body>
+</html>
