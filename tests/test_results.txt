@@ -1,0 +1,49 @@
+MyPortal automated test run
+Date: December 16, 2026 02:25 AM CST
+Environment: Python 3.13.18, Flask 3.1.3, MySQL-compatible server 10.11.14-MariaDB-0ubuntu0.24.04.1, pytest 9.1.1
+Database: gym_portal_db loaded from schema.sql, gyms-seed.sql, gym-search-20.sql
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: MyPortal-main
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 35 items
+
+tests/test_myportal.py::test_tc01_login_page_loads PASSED                [  2%]
+tests/test_myportal.py::test_tc02_register_saves_account_with_plan_and_hashed_password PASSED [  5%]
+tests/test_myportal.py::test_tc03_register_rejects_duplicate_email PASSED [  8%]
+tests/test_myportal.py::test_tc04_register_rejects_short_password PASSED [ 11%]
+tests/test_myportal.py::test_tc05_login_wrong_password PASSED            [ 14%]
+tests/test_myportal.py::test_tc06_login_opens_dashboard PASSED           [ 17%]
+tests/test_myportal.py::test_tc07_member_pages_need_login[/homepage] PASSED [ 20%]
+tests/test_myportal.py::test_tc07_member_pages_need_login[/gym-search] PASSED [ 22%]
+tests/test_myportal.py::test_tc07_member_pages_need_login[/account] PASSED [ 25%]
+tests/test_myportal.py::test_tc08_logout_ends_session PASSED             [ 28%]
+tests/test_myportal.py::test_tc09_search_lists_all_gyms PASSED           [ 31%]
+tests/test_myportal.py::test_tc10_search_by_city PASSED                  [ 34%]
+tests/test_myportal.py::test_tc11_search_by_zip PASSED                   [ 37%]
+tests/test_myportal.py::test_tc12_search_by_amenity PASSED               [ 40%]
+tests/test_myportal.py::test_tc13_amenity_filters_must_all_match PASSED  [ 42%]
+tests/test_myportal.py::test_tc14_max_price_filter PASSED                [ 45%]
+tests/test_myportal.py::test_tc15_open_24_7_filter PASSED                [ 48%]
+tests/test_myportal.py::test_tc16_sort_by_price PASSED                   [ 51%]
+tests/test_myportal.py::test_tc17_sort_by_rating PASSED                  [ 54%]
+tests/test_myportal.py::test_tc18_no_results_message PASSED              [ 57%]
+tests/test_myportal.py::test_tc19_sql_injection_is_harmless PASSED       [ 60%]
+tests/test_myportal.py::test_tc20_bad_filter_value_is_ignored PASSED     [ 62%]
+tests/test_myportal.py::test_tc21_join_creates_active_membership_with_plan PASSED [ 65%]
+tests/test_myportal.py::test_tc22_only_one_active_membership PASSED      [ 68%]
+tests/test_myportal.py::test_tc23_join_requires_csrf_token PASSED        [ 71%]
+tests/test_myportal.py::test_tc24_change_plan PASSED                     [ 74%]
+tests/test_myportal.py::test_tc25_change_plan_rejects_unknown_plan PASSED [ 77%]
+tests/test_myportal.py::test_tc26_change_password_checks PASSED          [ 80%]
+tests/test_myportal.py::test_tc27_cancel_page_lists_reasons PASSED       [ 82%]
+tests/test_myportal.py::test_tc28_cancel_requires_reason PASSED          [ 85%]
+tests/test_myportal.py::test_tc29_cancel_with_reason PASSED              [ 88%]
+tests/test_myportal.py::test_tc30_cannot_cancel_someone_elses_membership PASSED [ 91%]
+tests/test_myportal.py::test_tc31_can_join_again_after_cancelling PASSED [ 94%]
+tests/test_myportal.py::test_tc32_strategy_pattern_password_hashing PASSED [ 97%]
+tests/test_myportal.py::test_tc33_singleton_pattern_database_connection PASSED [100%]
+
+- generated xml file: MyPortal-main/tests/test_results.xml --
+============================== 35 passed in 4.45s ==============================
