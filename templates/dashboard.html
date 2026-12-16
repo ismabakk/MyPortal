@@ -1,39 +1,43 @@
-<!DOCTYPE html>
-<html>
- <head>
- 	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
-	 <title> MyPortal </title>
-	<link rel="stylesheet" href="{{ url_for('static', filename='stylecss.css') }}">
- </head>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In | MyPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylecss.css') }}">
+</head>
+<body id="login">
+    <header class="login-topbar">
+        <span class="brand">MyPortal</span>
+    </header>
 
- <body id="login">
- <h1> MyPortal </h1>
+    <main class="login-wrapper">
+        <div class="login-card">
+            <h1 id="menu">Welcome!</h1>
+            <p class="login-subtitle">Sign in to manage your gym memberships.</p>
 
- {% for message in get_flashed_messages() %}
- <p class="notice">{{ message }}</p>
- {% endfor %}
+            {% for message in get_flashed_messages() %}
+            <p class="notice">{{ message }}</p>
+            {% endfor %}
 
- <form class="login-box" action="{{ url_for('handle_login') }}" method="post">
-     <label id="menu"> Welcome! </label>
+            <form class="login-box" action="{{ url_for('handle_login') }}" method="post">
+                <div class="form-group">
+                    <label for="userName" id="user">Username:</label>
+                    <input type="text" id="userName" name="userName" placeholder="Enter username/email" required>
+                </div>
 
-     <br>
-     <br>
+                <div class="form-group">
+                    <label for="passWord" id="password">Password:</label>
+                    <input type="password" id="passWord" name="passWord" placeholder="Enter password" required>
+                </div>
 
-     <label for="userName" id="user">Username:</label>
-     <input type="text" id="userName" name="userName" placeholder="Enter username/email" required>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
 
-     <br>
-     <br>
-
-     <label for="passWord" id="password">Password:</label>
-     <input type="password" id="passWord" name="passWord" placeholder="Enter password" required>
-
-     <br>
-     <br>
-
-     <button type="submit"> Login </button>
-     <a href="{{ url_for('register_page') }}"> Register </a>
- </form>
-
- </body>
+            <p class="login-footer">
+                Don't have an account? <a href="{{ url_for('register_page') }}">Register</a>
+            </p>
+        </div>
+    </main>
+</body>
 </html>
