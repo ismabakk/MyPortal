@@ -33,11 +33,28 @@ Built with Python Flask, MySQL and HTML/CSS.
    ```
 5. Open http://127.0.0.1:5000 in your browser, create an account and log in.
 
+## Tests
+
+The `tests` folder has 33 automated tests (35 runs) covering every use case, plus security and design pattern checks. All of them pass. See [TEST_REPORT.md](TEST_REPORT.md) for the test cases and results.
+
+To run them (after loading the database):
+```
+pip install pytest
+$env:MYSQL_PASSWORD="your password"
+py -m pytest tests -v
+```
+
+## Documents
+
+- [Final project document (PDF)](docs/Final_Project_ICS370.pdf): requirements, business case, use cases, design diagrams (use case, domain, class, sequence, activity and state diagrams), data model and the presentation slides
+- [Test report](TEST_REPORT.md)
+
 ## Project structure
 
 ```
 backend/
   app.py              login, register, home, join gym, account, plan, password
+  secruity.py         AuthService (Strategy pattern) and MySQLConnection (Singleton pattern)
   routes/
     cancellation.py   cancel membership
     gym_search.py     gym search
@@ -47,4 +64,7 @@ database/
   gym-search-20.sql   20 gyms with details and amenities
 templates/            HTML pages
 static/               CSS
+tests/                automated tests and test results
+docs/                 final project document
+TEST_REPORT.md        test report
 ```
