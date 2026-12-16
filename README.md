@@ -46,7 +46,7 @@ py -m pytest tests -v
 
 ## Documents
 
-- [Final project document (PDF)](docs/Final_Project_ICS370.pdf): requirements, business case, use cases, design diagrams (use case, domain, class, sequence, activity and state diagrams), data model and the presentation slides
+- [Final project document (PDF)](<docs/Final Project ICS370 (1).pdf>): requirements, business case, use cases, design diagrams (use case, domain, class, sequence, activity and state diagrams), data model and the presentation slides
 - [Test report](TEST_REPORT.md)
 
 ## Project structure
